@@ -1,0 +1,190 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+  <meta name="theme-color" content="#061728" />
+  <meta name="description" content="Enterprise DevOps Platform command center using GitHub Actions, Helm and Argo CD." />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <link rel="stylesheet" href="/assets/styles.css" />
+  <title>Roberto DevOps Platform</title>
+</head>
+<body>
+  <a class="skip" href="#main">Skip to main content</a>
+  <canvas id="morphCanvas" aria-hidden="true"></canvas>
+  <div class="scanlines" aria-hidden="true"></div>
+  <div class="screen">
+    <header class="masthead">
+      <div class="masthead-left">
+        <button class="menu-toggle" id="menuToggle" aria-label="Open navigation" aria-expanded="false">☰</button>
+        <span class="masthead-logo">DEVOPS//COMMAND</span>
+        <span class="masthead-tagline">Continuous Delivery Control Plane</span>
+        <span class="masthead-cursor">■</span>
+      </div>
+      <div class="masthead-right">
+        <strong id="pageCode">P100</strong>
+        <span id="clock">--:--:--</span>
+        <span id="connectionLabel">CONNECTING</span>
+      </div>
+    </header>
+
+    <div class="ticker-wrapper" aria-label="Platform ticker">
+      <span class="ticker-label">LIVE</span>
+      <div class="ticker-track"><div class="ticker-text" id="tickerText">GITHUB ACTIONS • BUILD • LINT • TEST • SECURITY SCAN • HELM PACKAGE • ARGO CD SYNC • RELEASE • ROLLBACK • MONITORING •</div></div>
+    </div>
+
+    <div class="app-shell">
+      <aside class="command-nav" id="commandNav" aria-label="Primary navigation">
+        <a href="#command" data-page="P100"><b>P100</b><span>Command</span></a>
+        <a href="#pipeline" data-page="P200"><b>P200</b><span>Pipeline</span></a>
+        <a href="#actions" data-page="P300"><b>P300</b><span>Actions</span></a>
+        <a href="#helm" data-page="P400"><b>P400</b><span>Helm</span></a>
+        <a href="#gitops" data-page="P500"><b>P500</b><span>GitOps</span></a>
+        <a href="#release" data-page="P600"><b>P600</b><span>Release</span></a>
+        <a href="#monitoring" data-page="P700"><b>P700</b><span>Monitor</span></a>
+        <div class="nav-system">
+          <span>MODE</span><strong>PRODUCTION BLUEPRINT</strong>
+          <span>SCROLL</span><strong>VERTICAL</strong>
+        </div>
+      </aside>
+
+      <main id="main">
+        <section class="hero command-section" id="command" data-page="P100">
+          <div class="hero-copy panel wide-panel">
+            <div class="eyebrow"><span></span>ENTERPRISE DELIVERY SYSTEM</div>
+            <h1>DEVOPS<br/><em>PLATFORM</em></h1>
+            <p>GitHub Actions builds, validates and secures every change. Helm packages Kubernetes releases. Argo CD continuously reconciles the desired state, while release, rollback and monitoring controls keep delivery production-grade.</p>
+            <div class="action-bar hero-actions">
+              <a class="button primary" href="#pipeline">Inspect pipeline</a>
+              <button class="button ghost" id="refreshAll">Refresh live data</button>
+              <button class="button ghost" id="simulatePipeline">Run pipeline demo</button>
+            </div>
+            <div class="hero-metrics" id="heroMetrics">
+              <article><span>Workflow runs</span><strong id="metricRuns">—</strong></article>
+              <article><span>Success rate</span><strong id="metricSuccess">—</strong></article>
+              <article><span>GitOps apps</span><strong id="metricApps">—</strong></article>
+              <article><span>Healthy targets</span><strong id="metricHealthy">—</strong></article>
+            </div>
+          </div>
+          <div class="hero-orbit" aria-hidden="true">
+            <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div><div class="core">CI<br/>CD</div>
+          </div>
+        </section>
+
+        <section class="command-section" id="pipeline" data-page="P200">
+          <div class="section-head"><div><span class="page-kicker">P200 / DELIVERY GRAPH</span><h2>One commit. Every gate.</h2></div><p>Required checks block unsafe changes before packaging and GitOps promotion.</p></div>
+          <div class="pipeline-grid" id="pipelineGrid">
+            <article class="stage active"><b>01</b><h3>Build</h3><p>Compile and create immutable artifacts.</p><span>RUNNER</span></article>
+            <article class="stage"><b>02</b><h3>Lint</h3><p>Static quality and formatting gates.</p><span>QUALITY</span></article>
+            <article class="stage"><b>03</b><h3>Test</h3><p>Unit, integration and smoke tests.</p><span>VERIFY</span></article>
+            <article class="stage"><b>04</b><h3>Scan</h3><p>Dependencies, code, image and SBOM.</p><span>SECURITY</span></article>
+            <article class="stage"><b>05</b><h3>Package</h3><p>Container image and Helm chart.</p><span>RELEASE</span></article>
+            <article class="stage"><b>06</b><h3>GitOps</h3><p>Commit desired state and reconcile.</p><span>ARGO CD</span></article>
+            <article class="stage"><b>07</b><h3>Verify</h3><p>Health, metrics and rollback guard.</p><span>OBSERVE</span></article>
+          </div>
+          <div class="two-column">
+            <article class="panel command-card">
+              <div class="panel-title"><span>PIPELINE CONTRACT</span><b>YAML</b></div>
+              <pre><code>pull_request → build + lint + test + scan
+main         → image + chart + GitOps update
+tag v*       → release + provenance
+manual       → rollback + verification</code></pre>
+              <div class="action-bar"><a class="button small" href="/blueprints/.github/workflows/ci-cd.yml">Open CI/CD workflow</a></div>
+            </article>
+            <article class="panel command-card">
+              <div class="panel-title"><span>SECURITY GATES</span><b>SHIFT LEFT</b></div>
+              <ul class="check-list"><li>Least-privilege workflow permissions</li><li>Dependency and CodeQL scanning</li><li>Container vulnerability scan</li><li>SBOM and artifact attestation blueprint</li><li>Protected production environment</li></ul>
+              <div class="action-bar"><a class="button small" href="/docs/SECURITY_PIPELINE.md">Open security policy</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="command-section" id="actions" data-page="P300">
+          <div class="section-head"><div><span class="page-kicker">P300 / GITHUB ACTIONS</span><h2>Runner activity, live.</h2></div><p>Connect a repository token to display genuine workflow runs and releases.</p></div>
+          <div class="summary-strip" id="actionsSummary">
+            <span><small>Connected repository</small><strong id="repoName">Not configured</strong></span>
+            <span><small>Latest conclusion</small><strong id="latestConclusion">—</strong></span>
+            <span><small>Average duration</small><strong id="avgDuration">—</strong></span>
+            <span><small>Last update</small><strong id="lastUpdated">—</strong></span>
+          </div>
+          <div class="table-shell">
+            <table><thead><tr><th>Run</th><th>Workflow</th><th>Branch</th><th>Event</th><th>Status</th><th>Duration</th><th>Updated</th></tr></thead><tbody id="runsBody"><tr><td colspan="7" class="empty">Waiting for GitHub configuration.</td></tr></tbody></table>
+          </div>
+          <div class="action-bar section-actions"><button class="button" id="refreshRuns">Refresh workflow runs</button><a class="button ghost" href="/blueprints/.github/workflows/ci-cd.yml">Open production workflow</a><a class="button ghost" href="/docs/VARIABLES_REQUIRED.md">Connection variables</a></div>
+        </section>
+
+        <section class="command-section" id="helm" data-page="P400">
+          <div class="section-head"><div><span class="page-kicker">P400 / HELM RELEASE ENGINE</span><h2>Versioned Kubernetes delivery.</h2></div><p>A complete chart contains workload, networking, autoscaling, resilience and monitoring resources.</p></div>
+          <div class="two-column cards-equal">
+            <article class="panel command-card">
+              <div class="panel-title"><span>CHART CONTENTS</span><b>devops-platform</b></div>
+              <div class="resource-grid"><span>Deployment</span><span>Service</span><span>Ingress</span><span>HPA</span><span>PDB</span><span>NetworkPolicy</span><span>ServiceMonitor</span><span>PrometheusRule</span></div>
+              <div class="action-bar"><a class="button small" href="/blueprints/helm/devops-platform/Chart.yaml">Open Chart.yaml</a><a class="button small ghost" href="/blueprints/helm/devops-platform/values.yaml">Open values.yaml</a></div>
+            </article>
+            <article class="panel command-card">
+              <div class="panel-title"><span>RELEASE FLOW</span><b>SEMVER</b></div>
+              <ol class="release-flow"><li><b>Lint</b><span>helm lint</span></li><li><b>Render</b><span>helm template</span></li><li><b>Package</b><span>helm package</span></li><li><b>Publish</b><span>OCI registry</span></li><li><b>Promote</b><span>GitOps values update</span></li></ol>
+              <div class="action-bar"><a class="button small" href="/docs/HELM_RELEASE.md">Open release guide</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="command-section" id="gitops" data-page="P500">
+          <div class="section-head"><div><span class="page-kicker">P500 / ARGO CD GITOPS</span><h2>Desired state, continuously reconciled.</h2></div><p>Sync, health, drift and revision data are fetched from Argo CD when its API is configured.</p></div>
+          <div class="gitops-topology panel">
+            <div class="node"><small>SOURCE</small><strong>Application repo</strong></div><i>→</i><div class="node"><small>PACKAGE</small><strong>Helm chart</strong></div><i>→</i><div class="node featured"><small>RECONCILE</small><strong>Argo CD</strong></div><i>→</i><div class="node"><small>RUNTIME</small><strong>Kubernetes</strong></div><i>→</i><div class="node"><small>VERIFY</small><strong>Monitoring</strong></div>
+          </div>
+          <div class="table-shell"><table><thead><tr><th>Application</th><th>Project</th><th>Sync</th><th>Health</th><th>Revision</th><th>Destination</th></tr></thead><tbody id="appsBody"><tr><td colspan="6" class="empty">Waiting for Argo CD configuration.</td></tr></tbody></table></div>
+          <div class="action-bar section-actions"><button class="button" id="refreshApps">Refresh Argo CD</button><a class="button ghost" href="/blueprints/argocd/application.yaml">Open Application</a><a class="button ghost" href="/blueprints/argocd/appproject.yaml">Open AppProject</a></div>
+        </section>
+
+        <section class="command-section" id="release" data-page="P600">
+          <div class="section-head"><div><span class="page-kicker">P600 / RELEASE & ROLLBACK</span><h2>Promote with evidence. Recover with control.</h2></div><p>Release history comes from GitHub; rollback is performed through a protected manual workflow.</p></div>
+          <div class="two-column">
+            <article class="panel command-card">
+              <div class="panel-title"><span>LATEST RELEASES</span><b>GITHUB</b></div>
+              <div id="releaseList" class="release-list"><p class="empty">No release data connected.</p></div>
+              <div class="action-bar"><button class="button small" id="refreshReleases">Refresh releases</button><a class="button small ghost" href="/blueprints/.github/workflows/release.yml">Open release workflow</a></div>
+            </article>
+            <article class="panel command-card danger-card">
+              <div class="panel-title"><span>ROLLBACK CONTROL</span><b>PROTECTED</b></div>
+              <p>Rollback uses <code>workflow_dispatch</code>, a target environment, revision and explicit confirmation. The workflow updates the GitOps repository, waits for reconciliation, and verifies application health.</p>
+              <div class="rollback-steps"><span>Choose revision</span><span>Require approval</span><span>Update desired state</span><span>Verify recovery</span></div>
+              <div class="action-bar"><a class="button small danger" href="/blueprints/.github/workflows/rollback.yml">Open rollback workflow</a><a class="button small ghost" href="/docs/ROLLBACK_RUNBOOK.md">Open runbook</a></div>
+            </article>
+          </div>
+        </section>
+
+        <section class="command-section" id="monitoring" data-page="P700">
+          <div class="section-head"><div><span class="page-kicker">P700 / DELIVERY OBSERVABILITY</span><h2>Release health in context.</h2></div><p>Optional health endpoints make the command center reflect real application, Argo CD and monitoring status.</p></div>
+          <div class="monitor-grid" id="monitorGrid">
+            <article><span>Application</span><strong id="healthApp">BLUEPRINT</strong><small id="latencyApp">No endpoint</small></article>
+            <article><span>Argo CD</span><strong id="healthArgo">BLUEPRINT</strong><small id="latencyArgo">API optional</small></article>
+            <article><span>Metrics</span><strong id="healthMetrics">BLUEPRINT</strong><small id="latencyMetrics">No endpoint</small></article>
+            <article><span>Release gate</span><strong id="healthGate">READY</strong><small>Build → deploy → verify</small></article>
+          </div>
+          <div class="two-column">
+            <article class="panel command-card">
+              <div class="panel-title"><span>MONITORING BLUEPRINT</span><b>PROMETHEUS</b></div>
+              <ul class="check-list"><li>ServiceMonitor for application metrics</li><li>PrometheusRule for availability and latency</li><li>Deployment annotations for release metadata</li><li>Post-deploy smoke and health verification</li></ul>
+              <div class="action-bar"><a class="button small" href="/blueprints/monitoring/servicemonitor.yaml">Open ServiceMonitor</a><a class="button small ghost" href="/blueprints/monitoring/prometheusrule.yaml">Open alerts</a></div>
+            </article>
+            <article class="panel command-card">
+              <div class="panel-title"><span>FULL SOURCE VAULT</span><b>UPSTREAM</b></div>
+              <p>The uploaded GitHub Actions Runner, Helm and Argo CD source trees are preserved in a compressed, split source bundle with checksums and reassembly instructions.</p>
+              <div id="sourceMeta" class="source-meta"><span>Loading manifest…</span></div><div id="sourceParts" class="source-parts" aria-label="Source bundle downloads"></div>
+              <div class="action-bar"><a class="button small" href="/developer-source/full-upstream/FULL_SOURCE_MANIFEST.json">Open manifest</a><a class="button small ghost" href="/developer-source/full-upstream/REASSEMBLE.md">Reassemble source</a></div>
+            </article>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <footer class="fastext-bar">
+      <a href="#command">Command</a><a href="#pipeline">Pipeline</a><a href="#gitops">GitOps</a><a href="#monitoring">Monitor</a>
+    </footer>
+  </div>
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+  <script src="/assets/app.js" defer></script>
+</body>
+</html>

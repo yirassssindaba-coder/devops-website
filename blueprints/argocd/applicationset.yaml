@@ -1,0 +1,16 @@
+apiVersion: argoproj.io/v1alpha1
+kind: ApplicationSet
+metadata: { name: portfolio-environments, namespace: argocd }
+spec:
+  generators:
+    - list:
+        elements:
+          - { environment: staging, namespace: portfolio-staging }
+          - { environment: production, namespace: portfolio-production }
+  template:
+    metadata: { name: 'portfolio-{{environment}}' }
+    spec:
+      project: portfolio-platform
+      source: { repoURL: https://github.com/OWNER/GITOPS-REPOSITORY.git, targetRevision: main, path: 'environments/{{environment}}' }
+      destination: { server: https://kubernetes.default.svc, namespace: '{{namespace}}' }
+      syncPolicy: { automated: { prune: true, selfHeal: true }, syncOptions: [CreateNamespace=true] }

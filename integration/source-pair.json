@@ -1,0 +1,18 @@
+{
+  "project": "Roberto DevOps Platform",
+  "upstreams": [
+    {
+      "name": "GitHub Actions Runner",
+      "archive": "runner-main.zip"
+    },
+    {
+      "name": "Helm",
+      "archive": "helm-main.zip"
+    },
+    {
+      "name": "Argo CD",
+      "archive": "argo-cd-master.zip"
+    }
+  ],
+  "usage": "Reference source, licenses and implementation study; runtime services remain external to Cloudflare Pages."
+}

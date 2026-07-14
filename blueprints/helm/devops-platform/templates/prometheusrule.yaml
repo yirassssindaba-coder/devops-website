@@ -1,0 +1,17 @@
+{{- if .Values.monitoring.enabled }}
+apiVersion: monitoring.coreos.com/v1
+kind: PrometheusRule
+metadata: { name: {{ include "devops-platform.fullname" . }} }
+spec:
+  groups:
+    - name: devops-platform
+      rules:
+        - alert: ApplicationUnavailable
+          expr: avg_over_time(up{job=~".*devops-platform.*"}[5m]) < {{ .Values.monitoring.alerts.availability }}
+          for: 10m
+          labels: { severity: critical }
+        - alert: ApplicationLatencyHigh
+          expr: histogram_quantile(0.95, sum(rate(http_request_duration_seconds_bucket[5m])) by (le)) > {{ .Values.monitoring.alerts.latencyP95Seconds }}
+          for: 10m
+          labels: { severity: warning }
+{{- end }}

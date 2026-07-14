@@ -1,0 +1,9 @@
+apiVersion: argoproj.io/v1alpha1
+kind: AppProject
+metadata: { name: portfolio-platform, namespace: argocd }
+spec:
+  description: Restricted project for portfolio production workloads
+  sourceRepos: ['https://github.com/OWNER/GITOPS-REPOSITORY.git']
+  destinations: [{ namespace: portfolio-*, server: https://kubernetes.default.svc }]
+  clusterResourceWhitelist: [{ group: '', kind: Namespace }]
+  namespaceResourceWhitelist: [{ group: '*', kind: '*' }]

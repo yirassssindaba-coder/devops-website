@@ -1,0 +1,59 @@
+{
+  "project": "Roberto DevOps Platform",
+  "version": "1.0.0",
+  "format": "tar.zst split binary chunks",
+  "source_file": "devops-source-bundle.tar.zst",
+  "total_size_bytes": 61403518,
+  "total_human": "58.56 MiB",
+  "sha256": "f215f59d11e0c30809bdb73e6ded1562b9fcc0f7cb20e7381c146502d2f7896f",
+  "part_count": 4,
+  "parts": [
+    {
+      "filename": "devops-uploaded-sources.tar.zst.part000.bin",
+      "size_bytes": 18874368,
+      "size_mib": 18.0,
+      "sha256": "01ad210175cbdc6c1008b631b00340a94ad4e8205aff7a45106967e4730d6b7c"
+    },
+    {
+      "filename": "devops-uploaded-sources.tar.zst.part001.bin",
+      "size_bytes": 18874368,
+      "size_mib": 18.0,
+      "sha256": "9f95d8e595f042e954375d29d18906faa3ec5b4b38d0ab29bc06bccf9b314350"
+    },
+    {
+      "filename": "devops-uploaded-sources.tar.zst.part002.bin",
+      "size_bytes": 18874368,
+      "size_mib": 18.0,
+      "sha256": "9cf3ea6398c909873ff7a8826337c3dbe7444f793b26597499717e86c4a04dbe"
+    },
+    {
+      "filename": "devops-uploaded-sources.tar.zst.part003.bin",
+      "size_bytes": 4780414,
+      "size_mib": 4.56,
+      "sha256": "35f453041096777ba90b59a547900aaa5bf63630589ab3c74d6f6bb0508fc878"
+    }
+  ],
+  "uploaded_archives": [
+    {
+      "filename": "runner-main.zip",
+      "size_bytes": 16531790,
+      "sha256": "ea2749fe5d0c67705c1141d36691585beb6c04f64f509a63cb9ecc7d962df26d"
+    },
+    {
+      "filename": "helm-main.zip",
+      "size_bytes": 2053754,
+      "sha256": "9bdcf3fc9a0e5df0e05fbde80c78cf077778663e6229803f4d75e6048357831a"
+    },
+    {
+      "filename": "argo-cd-master.zip",
+      "size_bytes": 55685129,
+      "sha256": "81241e13a0fb1217b4e060bc56fa95b3685dd8ea63edbeef85a491df5988370e"
+    }
+  ],
+  "included_source_trees": [
+    "runner-main",
+    "helm-main",
+    "argo-cd-master"
+  ],
+  "file_count": 8556
+}

@@ -1,0 +1,4 @@
+1. Confirm rollout:
+   kubectl rollout status deployment/{{ include "devops-platform.fullname" . }}
+2. Confirm health:
+   kubectl get pods -l app.kubernetes.io/name={{ include "devops-platform.name" . }}
